@@ -34,3 +34,10 @@ El proyecto está organizado en paquetes según su responsabilidad:
 ## 🔐 Seguridad
 
 La API utiliza **Basic Authentication** para proteger todos los [endpoints](https://github.com/fedeval98/CartChallenge/wiki/Endpoints).
+
+---
+
+## 🗂️ Modelo de datos
+
+El sistema se compone de clientes, carritos, productos, categorías y órdenes. [Ver modelo de datos](https://github.com/fedeval98/CartChallenge/wiki/Modelo-de-datos)
+
