@@ -33,4 +33,4 @@ El proyecto está organizado en paquetes según su responsabilidad:
 
 ## 🔐 Seguridad
 
-La API utiliza **Basic Authentication** para proteger todos los endpoints.
+La API utiliza **Basic Authentication** para proteger todos los [endpoints](https://github.com/fedeval98/CartChallenge/wiki/Endpoints).
