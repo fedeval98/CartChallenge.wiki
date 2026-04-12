@@ -1,7 +1,5 @@
 ## Modelo de datos
 
-El sistema se compone de clientes, carritos, productos, categorías y órdenes.
-
 - Un cliente puede tener múltiples carritos y múltiples órdenes, pero solo un carrito activo por vez.
 - Un carrito contiene muchos ítems, y cada ítem referencia un producto.
 - Cada producto pertenece a una categoría.
