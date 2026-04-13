@@ -7,27 +7,27 @@ Todos los endpoints protegidos requieren autenticación mediante Basic Auth.
 
 Cada request debe enviarse con Basic Auth usando el email y password de un cliente registrado.
 
-```
+```json
 {
-usuario:fede@mail.com
-contraseña: 1234
+  "usuario": "fede@mail.com",
+  "contraseña": "1234"
 }
 {
-usuario:ana@mail.com
-contraseña: 1234
+  "usuario": "ana@mail.com",
+  "contraseña": "1234"
 }
 {
-usuario:admin@mail.com
-contraseña: 1234
+  "usuario": "admin@mail.com",
+  "contraseña": "1234"
 }
 ```
 
 ---
 
 ## 1. Crear carrito
-POST /api/cart/createCart
+POST /api/cart/createcart
 
-```Body:
+```json
 {
   "clientId": 1
 }
@@ -36,12 +36,23 @@ POST /api/cart/createCart
 Respuesta:
 201 Created
 
+Errores esperados:
+- 400 Bad Request → clientId faltante
+- 403 Forbidden → intento de crear carrito para otro usuario
+- 404 Not Found → cliente no encontrado
+- 409 Conflict → ya existe carrito activo
+
+Reglas de negocio:
+- clientId obligatorio
+- un cliente solo puede crear su propio carrito
+- solo un carrito activo por usuario
+
 ---
 
 ## 2. Agregar producto
-POST /api/cart/addProduct
+POST /api/cart/addproduct
 
-```Body:
+```json
 {
   "cartCode": "CART-AB12CD34",
   "productCode": "PROD-XY98ZT76",
@@ -52,13 +63,36 @@ POST /api/cart/addProduct
 Respuesta:
 200 OK
 
+Errores esperados:
+- 400 Bad Request → quantity inválida
+- 403 Forbidden → carrito no pertenece al usuario
+- 404 Not Found → carrito o producto no existe
+- 409 Conflict → carrito no activo o supera stock
+
+Reglas de negocio:
+- quantity > 0
+- solo dueño puede modificar carrito
+- carrito debe estar ACTIVE
+- acumula cantidad si el producto ya existe
+- no superar stock disponible
+
 ---
 
 ## 3. Eliminar producto
-DELETE /api/cart/deleteProductFrom/{cartCode}/products/{productCode}
+DELETE /api/cart/deleteproductfrom/{cartCode}/products/{productCode}
 
 Respuesta:
 200 OK
+
+Errores esperados:
+- 403 Forbidden → carrito no pertenece al usuario
+- 404 Not Found → carrito, producto o relación inexistente
+- 409 Conflict → carrito no activo
+
+Reglas de negocio:
+- solo dueño puede eliminar
+- carrito debe estar ACTIVE
+- producto debe estar en el carrito
 
 ---
 
@@ -68,24 +102,49 @@ GET /api/cart/{cartCode}/products
 Respuesta:
 200 OK
 
+Errores esperados:
+- 403 Forbidden → carrito no pertenece al usuario
+- 404 Not Found → carrito no existe
+
+Reglas de negocio:
+- solo dueño puede consultar
+- devuelve detalle completo del carrito
+
 ---
 
 ## 5. Procesar orden
-POST /api/cart/processOrder/{cartCode}
+POST /api/cart/processorder/{cartCode}
 
 Respuesta:
 202 Accepted
-```Body:
+
+Body:
 Estamos procesando su orden
-```
+
+Errores esperados:
+- 400 Bad Request → carrito vacío
+- 403 Forbidden → carrito no pertenece al usuario
+- 404 Not Found → carrito no existe
+
+Reglas de negocio:
+- solo dueño puede procesar
+- carrito no puede estar vacío
+- procesamiento asíncrono
 
 ---
 
 ## 6. Listar carritos
-GET /api/cart/myCarts
+GET /api/cart/mycarts
 
 Respuesta:
 200 OK
+
+Errores esperados:
+- 404 Not Found → cliente no existe
+
+Reglas de negocio:
+- devuelve carritos del usuario autenticado
+- no permite acceder a otros usuarios
 
 ---
 
@@ -96,6 +155,7 @@ Respuesta:
 3. Consultar carrito
 4. Procesar orden
 5. Listar carritos
+
 
 ---
 
