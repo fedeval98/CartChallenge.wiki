@@ -148,6 +148,33 @@ Se integraron herramientas para monitoreo:
 
 ---
 
+## 14. Control de versiones (GitHub)
+
+Se utilizó GitHub para el control de versiones y seguimiento del progreso del proyecto:
+
+- Se realizaron commits incrementales a medida que se completaban tareas definidas en Notion
+- Cada avance funcional validado se registraba con un commit correspondiente
+
+### Estrategia de ramas
+
+- **dev** → rama de desarrollo activo
+  - Contiene nuevas funcionalidades en proceso
+  - Puede incluir cambios aún no testeados completamente
+
+- **main** → rama estable
+  - Contiene código validado y probado
+
+### Flujo de trabajo
+
+1. Desarrollo de funcionalidades en `dev`
+2. Testing completo de los cambios implementados
+3. Merge de `dev` hacia `main` una vez validados
+
+✔️ Este enfoque permitió:
+- Evitar roturas de código en la rama principal
+- Mantener una versión estable del sistema
+- Llevar trazabilidad del progreso del proyecto
+
 ## 🏁 Conclusión
 
 El desarrollo siguió una metodología progresiva, partiendo desde el diseño conceptual hasta la implementación completa del sistema, asegurando:
