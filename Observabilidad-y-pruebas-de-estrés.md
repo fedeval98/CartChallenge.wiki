@@ -106,9 +106,10 @@ Esto genera que:
 
 ## 📈 6. Observabilidad (Grafana + Prometheus)
 
-Captura del Dashboard utilizado:
+Captura del Dashboard "Cantidad de llamadas"
 
-<img width="871" height="350" alt="image" src="https://github.com/user-attachments/assets/1f7f46c8-4505-4992-8794-63030cac07ff" />
+<img width="853" height="348" alt="image" src="https://github.com/user-attachments/assets/5d5bc5ab-1855-4d53-8462-25ad5213a9cb" />
+
 
 ### Métricas observadas
 
