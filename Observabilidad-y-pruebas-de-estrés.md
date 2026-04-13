@@ -108,7 +108,7 @@ Esto genera que:
 
 Captura del Dashboard utilizado:
 
-<img width="862" height="372" alt="image" src="https://github.com/user-attachments/assets/72db6631-e33f-4baa-b0e4-879312562fe7" />
+<img width="871" height="350" alt="image" src="https://github.com/user-attachments/assets/1f7f46c8-4505-4992-8794-63030cac07ff" />
 
 ### Métricas observadas
 
