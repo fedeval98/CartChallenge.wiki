@@ -106,9 +106,9 @@ Esto genera que:
 
 ## 📈 6. Observabilidad (Grafana + Prometheus)
 
-Dashboard utilizado:
+Captura del Dashboard utilizado:
 
-http://localhost:3000/dashboard/snapshot/JaBsUgXoOOjiqGh3VvH1FEIQwpUrP1Hr
+<img width="862" height="372" alt="image" src="https://github.com/user-attachments/assets/72db6631-e33f-4baa-b0e4-879312562fe7" />
 
 ### Métricas observadas
 
