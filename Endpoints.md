@@ -18,13 +18,15 @@ Cada request debe incluir credenciales válidas utilizando Basic Auth
 { 
 "usuario":"fede@mail.com", 
 "contraseña":"1234"
+},
+{ 
+"usuario": "ana@mail.com", 
+"contraseña": "1234" 
+},
+{ 
+"usuario": "admin@mail.com", 
+"contraseña": "1234" 
 }
-```
-``` json
-{ "usuario": "ana@mail.com", "contraseña": "1234" }
-```
-``` json
-{ "usuario": "admin@mail.com", "contraseña": "1234" }
 ```
 ------------------------------------------------------------------------
 
@@ -34,7 +36,7 @@ POST /api/cart/createcart
 
 Request: 
 ``` json
-{ “clientId”: 1 }
+{ "clientId": 1 }
 ```
 Respuesta: 201 Created
 
@@ -57,9 +59,9 @@ Request:
 ``` json
 
 { 
-“cartCode”: “CART-AB12CD34”, 
-“productCode”: “PROD-XY98ZT76”,
-“quantity”: 2 
+"cartCode": "CART-AB12CD34", 
+"productCode": "PROD-XY98ZT76",
+"quantity": 2 
 }
 
 ```
