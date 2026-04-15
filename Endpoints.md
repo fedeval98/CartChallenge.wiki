@@ -1,4 +1,4 @@
-📡 Endpoints de la API
+# 📡 Endpoints de la API
 
 La API expone endpoints para la gestión de carritos de compra,
 manipulación de productos y procesamiento de órdenes.
@@ -7,12 +7,12 @@ Authentication.
 
 ------------------------------------------------------------------------
 
-🔐 Autenticación
+## 🔐 Autenticación
 
 Cada request debe incluir credenciales válidas utilizando Basic Auth
 (email + password de un cliente registrado).
 
-👤 Usuarios de prueba
+## 👤 Usuarios de prueba
 
 ``` json
 { 
@@ -30,7 +30,7 @@ Cada request debe incluir credenciales válidas utilizando Basic Auth
 ```
 ------------------------------------------------------------------------
 
-🛒 1. Crear carrito
+## 🛒 1. Crear carrito
 
 POST /api/cart/createcart
 
@@ -51,7 +51,7 @@ Reglas: - clientId obligatorio
 
 ------------------------------------------------------------------------
 
-➕ 2. Agregar producto
+## ➕ 2. Agregar producto
 
 POST /api/cart/addproduct
 
@@ -81,7 +81,7 @@ Reglas: - quantity > 0
 
 ------------------------------------------------------------------------
 
-❌ 3. Eliminar producto
+## ❌ 3. Eliminar producto
 
 DELETE /api/cart/deleteproductfrom/{cartCode}/products/{productCode}
 
@@ -93,7 +93,7 @@ Errores: - 403 Forbidden
 
 ------------------------------------------------------------------------
 
-📋 4. Listar productos
+## 📋 4. Listar productos
 
 GET /api/cart/{cartCode}/products
 
@@ -101,7 +101,7 @@ Respuesta: 200 OK
 
 ------------------------------------------------------------------------
 
-⚙️ 5. Procesar orden
+## ⚙️ 5. Procesar orden
 
 POST /api/cart/processorder/{cartCode}
 
@@ -111,7 +111,7 @@ Estamos procesando su orden
 
 ------------------------------------------------------------------------
 
-📦 6. Listar carritos
+## 📦 6. Listar carritos
 
 GET /api/cart/mycarts
 
@@ -119,7 +119,7 @@ Respuesta: 200 OK
 
 ------------------------------------------------------------------------
 
-🔄 Flujo general
+## 🔄 Flujo general
 
 1.  Crear carrito
 2.  Agregar productos
