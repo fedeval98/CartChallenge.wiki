@@ -15,11 +15,16 @@ Cada request debe incluir credenciales válidas utilizando Basic Auth
 👤 Usuarios de prueba
 
 ``` json
-{ “usuario”: “fede@mail.com”, “contraseña”: “1234” }
-
-{ “usuario”: “ana@mail.com”, “contraseña”: “1234” }
-
-{ “usuario”: “admin@mail.com”, “contraseña”: “1234” }
+{ 
+"usuario":"fede@mail.com", 
+"contraseña":"1234"
+}
+```
+``` json
+{ "usuario": "ana@mail.com", "contraseña": "1234" }
+```
+``` json
+{ "usuario": "admin@mail.com", "contraseña": "1234" }
 ```
 ------------------------------------------------------------------------
 
